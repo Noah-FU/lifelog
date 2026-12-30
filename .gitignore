@@ -1,0 +1,30 @@
+# Flutter / Dart generated
+.dart_tool/
+.packages
+.pub-cache/
+.pub/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+*.iml
+
+# IDE
+.idea/
+.vscode/
+
+# Android / Gradle / release signing
+android/.gradle/
+android/local.properties
+android/key.properties
+android/app/.cxx/
+android/app/.kotlin/
+*.keystore
+*.jks
+
+# Local workspace data (logs, notes, internal artifacts)
+.workbuddy/
+*.miora
+
+# OS
+.DS_Store
+Thumbs.db

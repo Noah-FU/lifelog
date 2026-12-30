@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LifeLog Warm 设计规范 · 预览版</title>
+<style>
+  :root {
+    --brand: #F28C45;
+    --deep: #B95720;
+    --light: #FFF3E8;
+    --page: #FFFBF7;
+    --card: #FFFFFF;
+    --text: #292522;
+    --sub: #8D8580;
+    --border: #F0EBE6;
+    --success: #3E8E5B;
+    --error: #C8503C;
+    --info: #3F7FBF;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 40px 24px 64px;
+    background: var(--page); color: var(--text);
+    font-family: -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+    line-height: 1.65;
+  }
+  .wrap { max-width: 1000px; margin: 0 auto; }
+  header { border-bottom: 1px solid var(--border); padding-bottom: 22px; margin-bottom: 32px; }
+  .tag { display: inline-block; background: var(--light); color: var(--deep);
+         font-size: 12px; padding: 3px 10px; border-radius: 20px; margin-bottom: 12px; }
+  h1 { font-size: 26px; font-weight: 600; margin: 0 0 8px; letter-spacing: .3px; }
+  h2 { font-size: 18px; font-weight: 600; margin: 40px 0 16px; }
+  h3 { font-size: 14px; font-weight: 600; margin: 0 0 8px; }
+  p { margin: 0 0 12px; color: var(--sub); font-size: 14px; }
+  .lead { color: var(--text); font-size: 15px; }
+  .card { background: var(--card); border: 1px solid var(--border);
+          border-radius: 16px; padding: 20px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 12px; }
+  .swatch { background: var(--card); border: 1px solid var(--border);
+            border-radius: 14px; overflow: hidden; }
+  .chip { height: 76px; }
+  .meta { padding: 12px 14px 14px; }
+  .meta b { display: block; font-size: 13px; font-weight: 600; }
+  .meta code { font-size: 12px; color: var(--deep); }
+  .meta span { display: block; font-size: 12px; color: var(--sub); margin-top: 4px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { color: var(--sub); font-weight: 500; background: var(--page); }
+  td:first-child { width: 26%; font-weight: 600; }
+  .pill { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 20px;
+          background: var(--light); color: var(--deep); margin-right: 6px; }
+  .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .shot { text-align: center; }
+  .shot img { width: 100%; max-width: 260px; border: 1px solid var(--border);
+              border-radius: 16px; display: block; margin: 0 auto 10px; }
+  .shot span { font-size: 13px; font-weight: 600; }
+  .shot small { display: block; font-size: 12px; color: var(--sub); }
+  .note { border-left: 3px solid var(--brand); padding: 2px 0 2px 14px; margin: 16px 0; }
+  ul { margin: 0; padding-left: 20px; font-size: 14px; color: var(--sub); }
+  li { margin-bottom: 6px; }
+  code.inline { background: var(--light); color: var(--deep); padding: 1px 6px; border-radius: 5px; font-size: 12px; }
+  footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border);
+           font-size: 12px; color: var(--sub); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="tag">预览版 · Step 1 / 2</div>
+  <h1>LifeLog Warm 设计规范</h1>
+  <p class="lead">温暖、简洁、轻量、现代。以橙色为品牌色、奶油白为页面背景的三模块统一色彩规范。本页展示规范与三个关键页面效果，确认后再应用到整个项目。</p>
+</header>
+
+<h2>一、主题架构</h2>
+<div class="card">
+  <p>新增 <code class="inline">AppThemeStyle { classic, warm }</code> 作为与浅/深模式正交的独立维度，现有 <code class="inline">ThemeMode (System / Light / Dark)</code> 保持不变，组合出 6 种外观。</p>
+  <ul>
+    <li>默认仍是 Classic，线上外观零变化；Warm 通过预览入口开启，属于测试风格。</li>
+    <li>Warm + Dark 回退到 Classic 深色并保证文字对比度，不显示插画（文档只定义了浅色 token）。</li>
+    <li>颜色集中在全局 Design Tokens，页面通过 <code class="inline">AppDesignTokens.of(context)</code> 读取，不写风格分支。</li>
+  </ul>
+</div>
+
+<h2>二、色板（Design Tokens）</h2>
+<div class="grid">
+  <div class="swatch"><div class="chip" style="background:#F28C45"></div><div class="meta"><b>Primary</b><code>#F28C45</code><span>品牌主色 · FAB · 图表主线</span></div></div>
+  <div class="swatch"><div class="chip" style="background:#B95720"></div><div class="meta"><b>Deep Orange</b><code>#B95720</code><span>需白字的重点按钮 · 选中态文字</span></div></div>
+  <div class="swatch"><div class="chip" style="background:#FFF3E8"></div><div class="meta"><b>Light Orange</b><code>#FFF3E8</code><span>选中指示底 · 柔和强调面</span></div></div>
+  <div class="swatch"><div class="chip" style="background:#FFFBF7"></div><div class="meta"><b>Page Background</b><code>#FFFBF7</code><span>页面 / AppBar 背景</span></div></div>
+  <div class="swatch"><div class="chip" style="background:#FFFFFF"></div><div class="meta"><b>Card Background</b><code>#FFFFFF</code><span>卡片背景（细边框分隔）</span></div></div>
+  <div class="swatch"><div class="chip" style="background:#292522"></div><div class="meta"><b>Primary Text</b><code>#292522</code><span>主要文字 · 标题</span></div></div>
+  <div class="swatch"><div class="chip" style="background:#8D8580"></div><div class="meta"><b>Secondary Text</b><code>#8D8580</code><span>辅助说明 · 未选中导航</span></div></div>
+  <div class="swatch"><div class="chip" style="background:#F0EBE6"></div><div class="meta"><b>Border</b><code>#F0EBE6</code><span>边框与分割线（中性暖灰，非橙）</span></div></div>
+  <div class="swatch"><div class="chip" style="background:#3E8E5B"></div><div class="meta"><b>Success</b><code>#3E8E5B</code><span>完成状态 · 降价提示</span></div></div>
+  <div class="swatch"><div class="chip" style="background:#C8503C"></div><div class="meta"><b>Error</b><code>#C8503C</code><span>错误提示 · 涨价提示</span></div></div>
+  <div class="swatch"><div class="chip" style="background:#3F7FBF"></div><div class="meta"><b>Info</b><code>#3F7FBF</code><span>信息提示</span></div></div>
+</div>
+<div class="note"><p>橙色是品牌识别色，不代表所有元素都用橙色；普通正文优先深色文字。状态色由文档「绿 / 红 / 蓝」按对比度派生，为本项目补充的具体值。</p></div>
+
+<h2>三、模块应用与交互状态</h2>
+<table>
+  <tr><th>模块</th><th>颜色应用</th></tr>
+  <tr><td>Events</td><td>橙用于新增记录按钮、选中状态和重要操作；事件内容卡片以白色为主；不同事件保留各自辅助图标颜色。</td></tr>
+  <tr><td>Shopping</td><td>橙用于创建清单、添加商品等主要操作；绿色用于 Done 完成状态；未完成商品保持清晰简洁的视觉层级。</td></tr>
+  <tr><td>Prices</td><td>橙用于价格趋势图主线和记录价格入口；绿色表示价格下降、红色表示上涨；历史价格列表以白色卡片展示。</td></tr>
+</table>
+<table style="margin-top:18px">
+  <tr><th>状态</th><th>表现</th></tr>
+  <tr><td>默认</td><td>白卡片 + <code class="inline">#F0EBE6</code> 细边框 + 深色正文，圆角 16、无强阴影。</td></tr>
+  <tr><td>按下 / 选中</td><td>主色 ripple；导航选中为 <code class="inline">#FFF3E8</code> 指示底 + <code class="inline">#B95720</code> 图标文字。</td></tr>
+  <tr><td>禁用 / 完成 / 错误</td><td>辅助文字降透明度；完成用 Success 绿（含删除线）；错误用 Error 红。</td></tr>
+  <tr><td>空数据</td><td>模块专属插画 + 标题 + 说明 + Deep Orange 主按钮，为本主题新增的视觉锚点。</td></tr>
+</table>
+
+<h2>四、关键页面效果（412 × 915）</h2>
+<div class="shots">
+  <div class="shot"><img src="warm_events.png" alt="Events warm 主题"><span>Events · 事件记录</span><small>水杯插画 · 空状态</small></div>
+  <div class="shot"><img src="warm_shopping.png" alt="Shopping warm 主题"><span>Shopping · 购物清单</span><small>购物篮插画 · 空状态</small></div>
+  <div class="shot"><img src="warm_prices.png" alt="Prices warm 主题"><span>Prices · 价格追踪</span><small>价签插画 · 空状态</small></div>
+</div>
+
+<h2>五、技术实现与本步边界</h2>
+<div class="card">
+  <h3>已建立（预览通道）</h3>
+  <ul>
+    <li><code class="inline">AppDesignTokens extends ThemeExtension</code> 统一承载 11 个 token 与插画映射；Classic 从 ColorScheme 派生等效 token，页面无需分支。</li>
+    <li>Warm 的 <code class="inline">ColorScheme</code> 由品牌色 seed 后 <code class="inline">copyWith</code> 覆盖文档指定色，既保证 container 角色完整又精确匹配规范。</li>
+    <li>三张 864×1152 插画重命名为 ASCII 资源，仅在空状态显示，避免整页底图的 JPEG 色差与文字对比度问题。</li>
+    <li><code class="inline">flutter analyze</code> 无问题，<code class="inline">flutter test</code> 62/62 通过（含 3 张 warm golden 与 9 张 classic 基线）。</li>
+  </ul>
+  <h3 style="margin-top:18px">Step 2 进度</h3>
+  <ul>
+    <li><b style="color:var(--success)">已完成</b> · 设置页新增独立「Theme style」行 + SharedPreferences 持久化，默认 Classic，切换即时生效、重启保留；插画在矮视口下自适应缩放。</li>
+    <li><b style="color:var(--success)">已完成</b> · 涨跌色、价格趋势主线、Done 勾选态全部收敛到 token；事件图标调色板属于数据快照，按 PRD §7.2 不随主题变化。</li>
+    <li><b style="color:var(--success)">已完成</b> · golden 基线重生成、可安装 debug APK 重建（arm64 94MB / 通用 165MB，v2 签名验证通过，三张插画已打进 assets）。</li>
+    <li><b style="color:var(--success)">已完成</b> · Phase 5 边界与回归收尾：修复首页价格变化跨规格比较、补齐 13 个边界回归用例（§10 / §7.1 / §7.2 / §12）、全量 78/78 通过并重建 APK。</li>
+  </ul>
+</div>
+
+<footer>LifeLog · Warm design system preview · 规范依据 writing-block.md 与 PRD §8.2</footer>
+</div>
+</body>
+</html>
