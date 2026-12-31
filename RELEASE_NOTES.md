@@ -82,4 +82,4 @@ Package `com.lifelog.lifelog` · versionCode `2001` · minSdk 24 / targetSdk 36
 
 - This is a **debug-signed build**, intended for personal testing rather than Play Store distribution. Debug keys differ between machines, so a future rebuild may require uninstalling the old version before reinstalling.
 - Not included in V1.0: accounts, cloud sync, automatic price scraping, barcode scanning, drag-and-drop reordering, bulk complete, unit-price comparison, notifications, and data export.
-- See [README_EN.md](README_EN.md) for source layout and build commands. All 78 automated tests pass.
+- See [README.md](README.md) for source layout and build commands, or [README_ZH.md](README_ZH.md) for the Chinese version. All 78 automated tests pass.
