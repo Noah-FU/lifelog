@@ -25,6 +25,9 @@ android/app/.kotlin/
 .workbuddy/
 *.miora
 
+# Golden test failure artifacts
+test/app/failures/
+
 # OS
 .DS_Store
 Thumbs.db

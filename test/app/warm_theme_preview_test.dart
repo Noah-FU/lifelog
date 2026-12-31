@@ -1,8 +1,4 @@
-import 'dart:io';
-import 'dart:typed_data';
-
 import 'package:drift/native.dart';
-import 'package:flutter/services.dart' show FontLoader;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lifelog/app/app.dart';
@@ -13,6 +9,8 @@ import 'package:lifelog/core/providers/database_provider.dart';
 import 'package:lifelog/core/providers/ticker_provider.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import 'test_fonts.dart';
 
 /// Preview-only golden captures for the warm design system (design spec §5).
 /// Nothing here ships: LifeLogApp is constructed with the preview hook.
@@ -44,34 +42,13 @@ Future<void> precache(WidgetTester tester, String asset) async {
   await tester.pump(const Duration(milliseconds: 50));
 }
 
-String _fontDir() {
-  final root = Platform.environment['FLUTTER_ROOT'];
-  return root != null
-      ? '$root/bin/cache/artifacts/material_fonts'
-      : 'F:/AndroidDev/flutter/bin/cache/artifacts/material_fonts';
-}
-
-Future<ByteData> _fontBytes(String name) async {
-  final bytes = await File('${_fontDir()}/$name').readAsBytes();
-  return ByteData.sublistView(Uint8List.fromList(bytes));
-}
-
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   late AppDatabase db;
   late ProviderContainer container;
 
-  setUpAll(() async {
-    if (!Directory(_fontDir()).existsSync()) return;
-    final text = FontLoader('Roboto')
-      ..addFont(_fontBytes('roboto-regular.ttf'))
-      ..addFont(_fontBytes('roboto-bold.ttf'));
-    await text.load();
-    final icons = FontLoader('MaterialIcons')
-      ..addFont(_fontBytes('materialicons-regular.otf'));
-    await icons.load();
-  });
+  setUpAll(loadTestFonts);
 
   setUp(() async {
     SharedPreferences.setMockInitialValues({});
